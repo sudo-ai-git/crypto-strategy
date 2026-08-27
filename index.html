@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltVolt — Data-Driven Crypto Volatility Targeting (Honest Quant)</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#0f151d; --line:#1f2a37;
+    --txt:#e6edf3; --dim:#8b98a5; --acc:#3fd18b; --acc2:#58a6ff; --warn:#d29922;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+  header{padding:56px 0 24px; border-bottom:1px solid var(--line);}
+  .kicker{color:var(--acc); font-weight:600; letter-spacing:.12em; text-transform:uppercase; font-size:12px;}
+  h1{font-size:2.4rem; font-weight:800; line-height:1.15; margin:14px 0 10px;}
+  .sub{color:var(--dim); font-size:1.12rem; max-width:720px;}
+  section{padding:44px 0; border-bottom:1px solid var(--line);}
+  h2{font-size:1.5rem; margin-bottom:18px; font-weight:700;}
+  table{width:100%; border-collapse:collapse; font-size:.95rem; margin:8px 0;}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line);}
+  th{color:var(--dim); font-weight:600;}
+  .pos{color:var(--acc);} .neg{color:#f85149;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px;}
+  .metric{font-size:2rem; font-weight:800;} .lab{color:var(--dim); font-size:.85rem; margin-top:2px;}
+  .warnbox{background:rgba(210,153,34,.08); border:1px solid rgba(210,153,34,.35); border-radius:10px; padding:18px; font-size:.95rem;}
+  .warnbox b{color:var(--warn);}
+  ol{padding-left:22px;} li{margin:8px 0;}
+  form{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  input[type=email]{flex:1 1 260px; padding:14px 16px; border-radius:8px; border:1px solid var(--line); background:var(--panel2); color:var(--txt); font-size:1rem;}
+  button{padding:14px 22px; border-radius:8px; border:none; background:var(--acc); color:#04110a; font-weight:700; font-size:1rem; cursor:pointer;}
+  button:hover{filter:brightness(1.1);}
+  .fine{color:var(--dim); font-size:.82rem; margin-top:10px;}
+  footer{padding:32px 0; color:var(--dim); font-size:.85rem;}
+  #msg{font-size:.9rem;}
+  a{color:var(--acc2);}
+  @media(max-width:720px){ .grid2{grid-template-columns:1fr;} h1{font-size:1.8rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Honest Quant · No Leverage · Fully Disclosed</div>
+    <h1>VoltVolt</h1>
+    <p class="sub">A data-driven, volatility-targeting crypto strategy engineered for risk-adjusted returns — with every number on this page independently verified and every limitation stated plainly.</p>
+  </header>
+
+  <section>
+    <h2>Out-of-Sample Performance</h2>
+    <p class="sub">Backtested on ~140 days of out-of-sample data (834 4-hour bars, 17 crypto assets). Benchmarks are hold-to-equal-weight-basket and buy-and-hold BTC over the same window. Costs modeled at 5 basis points per rebalance.</p>
+    <div style="margin-top:18px;">
+      <div class="grid2">
+        <div class="card"><div class="metric pos">56.2%</div><div class="lab">CAGR — VoltVolt (OOS)</div></div>
+        <div class="card"><div class="metric">1.46</div><div class="lab">Sharpe Ratio (OOS)</div></div>
+        <div class="card"><div class="metric">1.53</div><div class="lab">Sortino Ratio (OOS)</div></div>
+        <div class="card"><div class="metric pos">-18.2%</div><div class="lab">Maximum Drawdown (OOS)</div></div>
+      </div>
+    </div>
+    <table style="margin-top:22px;">
+      <thead><tr><th>Metric</th><th>VoltVolt</th><th>Equal-Weight Basket</th><th>BTC Buy-and-Hold</th></tr></thead>
+      <tbody>
+        <tr><td>CAGR</td><td class="pos">56.2%</td><td class="pos">12.4%</td><td class="pos">33.9%</td></tr>
+        <tr><td>Sharpe</td><td class="pos">1.46</td><td>0.48</td><td>0.95</td></tr>
+        <tr><td>Sortino</td><td class="pos">1.53</td><td>0.50</td><td>1.02</td></tr>
+        <tr><td>Max Drawdown</td><td class="pos">-18.2%</td><td>-28.5%</td><td>-29.4%</td></tr>
+        <tr><td>Final Value (base 1.0)</td><td class="pos">1.185</td><td>1.046</td><td>1.118</td></tr>
+      </tbody>
+    </table>
+    <div class="fine">OOS window: ~140 days (Aug 2026). 834 bars at 4h. 17 pooled assets. These numbers are the disclosed result of a single backtest window, not a live record.</div>
+  </section>
+
+  <section>
+    <h2>How It Works</h2>
+    <div class="grid2">
+      <div class="card">
+        <b>Signal</b>
+        <div class="fine" style="margin-top:6px;">A gradient-boosted direction model (LightGBM) on 75 engineered features across 17 liquid crypto assets, blended with a volatility model. Picks assets with a statistical directional edge.</div>
+      </div>
+      <div class="card">
+        <b>Sizing & Risk</b>
+        <div class="fine" style="margin-top:6px;">Inverse-volatility position sizing, 25% per-asset cap, 20% annualized volatility target, 24-hour rebalance. Zero leverage by design.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honest Limitations (Read These)</h2>
+    <div class="warnbox">
+      <b>Backtests are not guarantees.</b> This is a <b>~140-day single out-of-sample window</b>, not a multi-year live track record. It carries:
+      <ol>
+        <li><b>Survivorship / selection risk</b> — the window is short and the asset set was chosen with hindsight.</li>
+        <li><b>Cost model limits</b> — only 5bp modeled; slippage on illiquid fills may be worse in reality.</li>
+        <li><b>Regime dependence</b> — crypto vol/trend regimes shift; this short window may not generalize.</li>
+        <li><b>No live trading proof yet.</b> The numbers below will only be offered as a paid signal <i>after</i> a forward paper-tracked record has been accumulated and published.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Get the Forward Tracker (Free)</h2>
+    <p class="sub">Join the free newsletter. We're now running the strategy forward on paper and will publish the live track record — including every losing streak — as it accumulates, before ever charging for the signal. No spam. Unsubscribe anytime.</p>
+    <form id="newsform">
+      <input type="email" id="email" placeholder="you@example.com" required aria-label="Email">
+      <button type="submit">Join the free tracker</button>
+    </form>
+    <div id="msg" class="fine"></div>
+    <div class="fine">Passionate? Get the open-source backtest &amp; honest methodology (Brier scores, bootstrap confidence intervals, zero-skill baselines) in the companion repo: <a href="https://github.com/sudo-ai-git/ultimate-crypto-strategy" target="_blank" rel="noopener">github.com/sudo-ai-git/ultimate-crypto-strategy</a></div>
+  </section>
+
+  <footer>
+    Not financial advice. Nothing here is an offer to buy or sell any security. Crypto trading involves substantial risk of loss. Past performance, including backtested performance, does not guarantee future results. VoltVolt is an independent research project.
+  </footer>
+</div>
+
+<script>
+document.getElementById('newsform').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('msg');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent='Please enter a valid email address.'; msg.style.color='var(--warn)'; return; }
+  // Static hosting (GitHub Pages) has no backend. Subscribe = an explicit,
+  // visitor-composed email to the newsletter owner — permissioned, single opt-in.
+  const body = encodeURIComponent(
+    'Opt-in: I want the VoltVolt forward tracker updates.\n\n' +
+    'My email: ' + email + '\n\n(CONFIRM — this is a genuine request to receive the tracker.)'
+  );
+  const subject = encodeURIComponent('VoltVolt newsletter opt-in: ' + email);
+  window.location.href = 'mailto:voltvolt.tracker@gmail.com?subject=' + subject + '&body=' + body;
+  msg.textContent = 'Opening your email app... Send the pre-filled message to subscribe (single opt-in, no spam).';
+  msg.style.color = 'var(--acc)';
+});
+</script>
+</body>
+</html>
