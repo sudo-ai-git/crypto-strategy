@@ -128,7 +128,7 @@ document.getElementById('newsform').addEventListener('submit', (e)=>{
     'My email: ' + email + '\n\n(CONFIRM — this is a genuine request to receive the tracker.)'
   );
   const subject = encodeURIComponent('VoltVolt newsletter opt-in: ' + email);
-  window.location.href = 'mailto:voltvolt.tracker@gmail.com?subject=' + subject + '&body=' + body;
+  window.location.href = 'mailto:voltvolt@agentmail.to?subject=' + subject + '&body=' + body;
   msg.textContent = 'Opening your email app... Send the pre-filled message to subscribe (single opt-in, no spam).';
   msg.style.color = 'var(--acc)';
 });
